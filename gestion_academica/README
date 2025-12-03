@@ -1,0 +1,100 @@
+📘 Gestión Académica – Proyecto Django
+
+Este proyecto implementa un sistema de gestión académica para una startup educativa.
+Su objetivo es modelar y administrar relaciones entre Profesores, Cursos, Estudiantes, Inscripciones y Perfiles, siguiendo buenas prácticas del Django ORM.
+
+🚀 Tecnologías utilizadas
+
+Python 3
+
+Django
+
+SQLite (por defecto)
+
+Pillow (para manejo de imágenes en perfiles)
+
+📂 Estructura del proyecto
+gestion_academica/
+│── academico/        # Aplicación principal
+│   ├── models.py     # Modelos y relaciones
+│   ├── admin.py      # Registro de modelos en el admin
+│   └── ...
+│
+├── gestion_academica/ # Configuraciones
+│── manage.py
+│── venv/             # Entorno virtual (no se sube a Git)
+
+🧩 Modelos y Relaciones Implementadas
+✔️ 1. Profesor → Curso (Relación Uno a Muchos)
+
+Un Profesor puede impartir varios Cursos.
+
+Un Curso pertenece a un solo Profesor.
+
+Implementado con ForeignKey(on_delete=models.CASCADE).
+
+✔️ 2. Estudiante ↔ Curso (Relación Muchos a Muchos con tabla intermedia)
+
+Implementado mediante la tabla intermedia Inscripción, con los siguientes campos:
+
+fecha_inscripcion
+
+estado (Activo / Finalizado)
+
+nota_final (opcional)
+
+Esta tabla evita duplicaciones mediante unique_together.
+
+✔️ 3. Estudiante → Perfil (Relación Uno a Uno)
+
+Cada estudiante tiene un Perfil con:
+
+Biografía
+
+Foto de perfil (ImageField)
+
+Redes sociales
+
+⚙️ Instalación y uso
+1️⃣ Crear y activar entorno virtual
+python -m venv venv
+source venv/bin/activate    # Mac/Linux
+venv\Scripts\activate       # Windows
+
+2️⃣ Instalar dependencias
+pip install django pillow
+
+3️⃣ Ejecutar migraciones
+python manage.py makemigrations
+python manage.py migrate
+
+4️⃣ Crear superusuario
+python manage.py createsuperuser
+
+5️⃣ Iniciar el servidor
+python manage.py runserver
+
+
+Luego acceder a:
+
+http://127.0.0.1:8000/admin/
+
+🧪 Validación de relaciones (pruebas realizadas)
+
+Se crearon Profesores y se les asignaron múltiples cursos.
+
+Se crearon Estudiantes y se registraron en cursos mediante Inscripción.
+
+Se modificaron estados y notas de inscripciones.
+
+Se crearon Perfiles para cada estudiante.
+
+Se probó el borrado en cascada (profesor → cursos, estudiante → perfil + inscripciones).
+
+📌 Estado del proyecto
+
+✅ Entidad–relación completa
+✅ Modelos funcionando
+✅ Admin Django habilitado
+✅ Migraciones aplicadas
+✅ Validaciones realizadas

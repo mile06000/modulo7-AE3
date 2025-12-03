@@ -1,0 +1,44 @@
+# Entorno virtual
+venv/
+__pycache__/
+*.sqlite3
+*.pyc
+*/migrations/*.py
+!*/migrations/__init__.py
+
+
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Migraciones compiladas
+**/migrations/*.pyc
+**/migrations/__pycache__/
+
+# Archivos Django
+*.log
+local_settings.py
+db.sqlite3
+
+# Configuración IDEs
+.vscode/
+.idea/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.bak
+
+# Cache
+*.egg-info/
+dist/
+build/
+
+# Carpetas de entorno
+.env
+
